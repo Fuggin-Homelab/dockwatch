@@ -29,7 +29,7 @@ Pull the published image (Docker Compose):
 # docker-compose.yml
 services:
   dockwatch:
-    image: ghcr.io/fugginold/dockwatch:latest
+    image: ghcr.io/fugginold-homelab/dockwatch:latest
     container_name: dockwatch
     restart: unless-stopped
     volumes:
@@ -44,7 +44,7 @@ docker compose up -d
 Build from source instead (Docker Compose):
 
 ```bash
-git clone https://github.com/fugginold/dockwatch.git
+git clone https://github.com/FugginOld-Homelab/dockwatch.git
 cd dockwatch
 docker compose up -d --build
 ```
@@ -82,11 +82,11 @@ docker compose pull dockwatch
 docker compose up -d dockwatch
 
 # docker run
-docker pull ghcr.io/fugginold/dockwatch:latest
+docker pull ghcr.io/fugginold-homelab/dockwatch:latest
 docker rm -f dockwatch
 docker run -d --name dockwatch --restart unless-stopped \
   -v /var/run/docker.sock:/var/run/docker.sock:ro \
-  ghcr.io/fugginold/dockwatch:latest --interval 300
+  ghcr.io/fugginold-homelab/dockwatch:latest --interval 300
 ```
 
 ## Published tags
@@ -132,11 +132,11 @@ docker compose pull dockwatch
 docker compose up -d --force-recreate dockwatch
 
 # docker run
-docker pull ghcr.io/fugginold/dockwatch:latest
+docker pull ghcr.io/fugginold-homelab/dockwatch:latest
 docker rm -f dockwatch
 docker run -d --name dockwatch --restart unless-stopped \
   -v /var/run/docker.sock:/var/run/docker.sock:ro \
-  ghcr.io/fugginold/dockwatch:latest --interval 300
+  ghcr.io/fugginold-homelab/dockwatch:latest --interval 300
 
 # Either way: remove any orphaned daemon under a random name
 docker ps -a --filter "label=com.centurylinklabs.dockwatch=true" -q | xargs -r docker rm -f
@@ -176,7 +176,7 @@ docker rm -f dockwatch
 Optionally remove the image too:
 
 ```bash
-docker rmi ghcr.io/fugginold/dockwatch:latest   # published image
+docker rmi ghcr.io/fugginold-homelab/dockwatch:latest   # published image
 docker rmi dockwatch:latest                      # locally built image
 ```
 
@@ -193,7 +193,7 @@ depends on what you are trying to do.
 | --- | --- |
 | Configure the daemon | Flags go in `command:` (Compose) or after the image name (`docker run`) |
 | Trigger a scan on the running daemon | `docker attach dockwatch` then `update`, or [`POST /v1/update`](#http-api) |
-| One-shot scan, independent of any daemon | `docker run --rm -v /var/run/docker.sock:/var/run/docker.sock ghcr.io/fugginold/dockwatch:latest --run-once` |
+| One-shot scan, independent of any daemon | `docker run --rm -v /var/run/docker.sock:/var/run/docker.sock ghcr.io/fugginold-homelab/dockwatch:latest --run-once` |
 | Read the flag list of the running image | `docker exec dockwatch dockwatch --help` |
 | Local binary | `./dockwatch --run-once` from the build directory |
 
@@ -383,7 +383,7 @@ to `docker login` on the host and mount the result read-only:
 docker run -d \
   -v /var/run/docker.sock:/var/run/docker.sock \
   -v $HOME/.docker/config.json:/config.json:ro \
-  ghcr.io/fugginold/dockwatch
+  ghcr.io/fugginold-homelab/dockwatch
 ```
 
 Credentials can also come from the environment:
