@@ -23,7 +23,7 @@ func NewRootCommand() *cobra.Command {
 		Short: "Automatically updates running Docker containers",
 		Long: `
 	Dockwatch automatically updates running Docker containers whenever a new image is released.
-	More information available at https://github.com/fugginold/dockwatch/.
+	More information available at https://github.com/FugginOld-Homelab/dockwatch/.
 	`,
 		Run:    Run,
 		PreRun: PreRun,

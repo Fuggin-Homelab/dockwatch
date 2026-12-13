@@ -8,7 +8,7 @@ configuration.
 ![Dockwatch logo](logo.png)
 
 [![Go Report Card](https://goreportcard.com/badge/github.com/fugginold/dockwatch)](https://goreportcard.com/report/github.com/fugginold/dockwatch)
-[![Apache-2.0 License](https://img.shields.io/github/license/fugginold/dockwatch.svg)](https://www.apache.org/licenses/LICENSE-2.0)
+[![Apache-2.0 License](https://img.shields.io/github/license/FugginOld-Homelab/dockwatch.svg)](https://www.apache.org/licenses/LICENSE-2.0)
 
 ## What it does
 
@@ -27,7 +27,7 @@ Run the published image with Docker Compose:
 # docker-compose.yml
 services:
   dockwatch:
-    image: ghcr.io/fugginold/dockwatch:latest
+    image: ghcr.io/fugginold-homelab/dockwatch:latest
     container_name: dockwatch
     restart: unless-stopped
     volumes:
@@ -46,7 +46,7 @@ docker run -d \
   --name dockwatch \
   --restart unless-stopped \
   -v /var/run/docker.sock:/var/run/docker.sock \
-  ghcr.io/fugginold/dockwatch:latest --interval 300
+  ghcr.io/fugginold-homelab/dockwatch:latest --interval 300
 ```
 
 Because it runs a published image, dockwatch also keeps **itself** up to date on each run.
@@ -62,7 +62,7 @@ useful for trying an unreleased fix, not for anything you care about. Pin
 To hack on dockwatch, build the image locally instead:
 
 ```bash
-git clone https://github.com/fugginold/dockwatch.git
+git clone https://github.com/FugginOld-Homelab/dockwatch.git
 cd dockwatch
 docker compose up -d --build
 ```
