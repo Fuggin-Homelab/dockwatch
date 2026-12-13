@@ -1,10 +1,13 @@
 # Temporary allowlist for upstream vulnerabilities with no fixed version yet.
 # Keep this list minimal and remove entries as soon as fixes are published.
 # All entries are github.com/docker/docker CVEs with no released fix; we are
-# pinned at the latest published v28.5.2. Revisit when Engine 29.x reaches the Go proxy.
+# pinned at the last published v28.5.2. Engine 29+ ships as github.com/moby/moby/{client,api};
+# migrating to those modules is the real fix and clears this whole list.
 
 GO-2026-4883
 GO-2026-4887
 GO-2026-5617
 GO-2026-5668
 GO-2026-5746
+# Daemon-side Swarm encrypted-overlay frame injection; dockwatch is client-only and never runs a daemon or Swarm.
+GO-2026-7067
